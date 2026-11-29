@@ -130,6 +130,9 @@
      viewControllerBeforeViewController:(UIViewController *)viewController
 {
     NSUInteger currentIndex = [myViewControllers indexOfObject:viewController];
+    if (currentIndex == NSNotFound || myViewControllers.count == 0) {
+        return nil;
+    }
     
     // wraparound off: When at first VC, there will be no previous VC
     if(!wrapAround && currentIndex == 0){
@@ -137,8 +140,7 @@
     }
     
     // Decrement index, using modulo for wraparound
-    --currentIndex;
-    currentIndex = currentIndex % (myViewControllers.count);
+    currentIndex = (currentIndex + myViewControllers.count - 1) % myViewControllers.count;
     
     // Output selected VC
     return [myViewControllers objectAtIndex:currentIndex];
@@ -148,6 +150,9 @@
       viewControllerAfterViewController:(UIViewController *)viewController
 {
     NSUInteger currentIndex = [myViewControllers indexOfObject:viewController];
+    if (currentIndex == NSNotFound || myViewControllers.count == 0) {
+        return nil;
+    }
     
     // wraparound off: When at final VC, there will be no subsequent VC
     if(!wrapAround && currentIndex == myViewControllers.count - 1){
